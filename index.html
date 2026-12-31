@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="night" style="--sx: 0.0px; --sy: 3.0px;"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>أسواقنا</title>
+<meta name="description" content="الأسواق الأسبوعية: شنو كاين اليوم، شنو كاين غدا، وكيفاش توصل.">
+<meta name="theme-color" content="#12382a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-22 -22 44 44'%3E%3Ccircle r='20' fill='%23fff'/%3E%3Cpath d='M0 0V-20A20 20 0 0 1 14 -14ZM0 0H20A20 20 0 0 1 14 14ZM0 0V20A20 20 0 0 1-14 14ZM0 0H-20A20 20 0 0 1-14-14Z' fill='%23d9272e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com/"><link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;500;600&display=swap">
+<style>
+:root{
+  --paper:#f5f9f2;--ink:#12301f;--mute:#53665a;--line:#d9e5d5;--tint:#e6f1e1;--go:#0d6038;
+  --ground:#86d06a;--on-ground:#12301f;--strip:#ffffff66;--shade:#12301f47;
+  --sx:3px;--sy:5px;--ease:cubic-bezier(.2,1.3,.4,1);color-scheme:light}
+/* لون الشمسيات ديال كل نهار */
+.d1{--a:#f7b801;--b:#fff}.d2{--a:#d9272e;--b:#fff}.d3{--a:#2160d8;--b:#fff}.d4{--a:#f1701c;--b:#fff}
+.d5{--a:#12442c;--b:#fff}.d6{--a:#df4688;--b:#fff}.d0{--a:#0b93a5;--b:#fff}
+.night{--ground:#12382a;--on-ground:#eef8ea;--strip:#ffffff26;--shade:#0007}
+.night{--paper:#0e1512;--ink:#eaf4ec;--mute:#a3b7a9;--line:#25342c;--tint:#1a2721;--go:#4fbf7f;color-scheme:dark}
+.night .go,.night .pick [aria-pressed=true] .o{color:#062313}
+#mode{width:44px;height:44px;border-radius:50%;font-size:1.3rem;background:var(--strip)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 "Readex Pro",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--go);outline-offset:2px}.top :focus-visible{outline-color:var(--on-ground)}
+svg{display:block}.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* الساحة */
+.top{background:var(--ground);color:var(--on-ground);padding:14px 16px 12px;transition:background .6s}
+.bar{display:flex;align-items:center;justify-content:space-between}
+h1{font:400 1.7rem/1 Lalezar,"Readex Pro",sans-serif}
+.seg{display:flex;gap:2px}.seg button{min-height:44px;padding:0 14px;border-radius:22px;font-size:.92rem;font-weight:500}
+.seg [aria-pressed=true]{background:var(--on-ground);color:var(--ground)}
+.say{padding:16px 0 2px}
+.say h2{font:400 clamp(3.8rem,20vw,5.6rem)/1.15 Lalezar,"Readex Pro",sans-serif}
+.say p{font-size:1.06rem;font-weight:500}
+.week{display:grid;grid-template-columns:repeat(7,1fr);margin:4px -8px 0}
+.day{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;padding:8px 0 7px;border-radius:18px;min-width:0;transition:background .2s}
+.day[aria-pressed=true]{background:var(--strip)}
+.u{width:86%;max-width:68px;margin-block:-2px;transition:transform .2s}
+.u svg{width:100%;overflow:visible;filter:drop-shadow(var(--sx) var(--sy) 0 var(--shade));transform:rotate(var(--r));transition:transform .5s var(--ease),filter .6s;transition-delay:calc(var(--n)*22ms);animation:unfold .6s var(--ease) backwards calc(var(--n)*32ms)}
+/* الشمسية كتسد إلا كان السوق ما كيوافقش الاختيار */
+.u.shut svg{opacity:.25;filter:grayscale(1)}
+@keyframes unfold{from{transform:rotate(calc(var(--r) + 70deg)) scale(.1)}}
+.day b{font-size:.76rem;font-weight:500;line-height:1.2;margin-top:9px;white-space:nowrap}
+.day[aria-pressed=true] b{font-weight:600}
+.day:after{content:"";width:6px;height:6px;border-radius:50%;margin-top:5px;background:currentColor;opacity:0}.day.now:after{opacity:1}
+
+/* الاختيارات */
+main{padding:16px 16px 40px;max-width:680px;margin:auto}
+.find{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+.find label{position:relative;display:block}.find .i{position:absolute;inset-inline-start:14px;top:14px;color:var(--mute);pointer-events:none}
+input,select{width:100%;height:50px;border:0;border-radius:16px;background:var(--tint);padding:0 14px;appearance:none;text-overflow:ellipsis}
+input{padding-inline:42px 6px}input::placeholder{color:var(--mute);opacity:1}input::-webkit-search-cancel-button{display:none}
+.find .pro .i{inset-inline:auto 12px;width:18px;top:16px}select{padding-inline-end:34px}
+.pick{flex-wrap:wrap;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 6px}
+.pick button{display:grid;justify-items:center;gap:6px;padding:4px 0;border-radius:14px;font-size:.78rem;font-weight:500;line-height:1.3}
+.pick .o{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tint);transition:background .2s,color .2s,transform .2s}
+.pick .i{width:27px;height:27px}
+.pick button:active .o{transform:scale(.9)}.pick [aria-pressed=true] .o{background:var(--go);color:#fff}
+#msg:not(:empty){padding:8px 0 0;color:var(--mute);font-size:.92rem}
+
+/* اللائحة */
+h3{font:400 1.75rem/1.2 Lalezar,"Readex Pro",sans-serif;padding:26px 0 4px}
+details{border-bottom:1px solid var(--line);animation:rise .35s ease-out backwards calc(var(--k,0)*35ms)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:46px 1fr auto;gap:14px;align-items:center;padding:15px 0;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary>svg{width:46px;filter:drop-shadow(0 2px 0 #12301f33);transition:transform .5s var(--ease)}
+details[open] summary>svg{transform:rotate(45deg) scale(1.08)}
+summary b{display:block;font-size:1.12rem;font-weight:600;line-height:1.4}
+summary small{display:block;font-size:.9rem;color:var(--mute)}
+.st{font-size:.8rem;font-weight:500;padding:4px 11px;border-radius:20px;background:var(--tint);color:var(--mute);white-space:nowrap}
+.st.open{background:var(--go);color:#fff}
+.in{padding:0 0 20px;animation:rise .25s ease-out}
+.in img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;margin-bottom:12px}
+.in ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.in li:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--a);margin-inline-end:7px}
+.go{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;border-radius:18px;background:var(--go);color:#fff;font-weight:600;font-size:1.06rem;text-decoration:none;transition:transform .15s}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.more>*{display:grid;justify-items:center;gap:4px;padding:11px 0 9px;border-radius:16px;background:var(--tint);color:inherit;font-size:.82rem;font-weight:500;line-height:1.4;text-decoration:none;transition:transform .15s}
+.go:active,.more>*:active{transform:scale(.96)}
+.note:not(:empty){margin-top:12px;font-weight:500}.price{margin-bottom:12px}
+.bad{display:inline-block;padding:12px 0 0;color:var(--mute);font-size:.86rem;text-underline-offset:4px}
+.none{text-align:center;padding:44px 0 20px}.none svg{width:64px;margin:0 auto 14px;transform:rotate(70deg) scale(.5)}
+.none button{margin-top:14px;min-height:46px;padding:0 22px;border-radius:23px;background:var(--go);color:#fff;font-weight:500}
+footer{padding:26px 0 0;color:var(--mute);font-size:.88rem}
+
+@media(hover:hover){.day:hover{background:var(--strip)}.pick button:not([aria-pressed=true]):hover .o,.more>*:hover{background:#d5e7ce}.go:hover{background:#0a4d2d}summary:hover b{color:var(--go)}}
+@media(max-width:359px){.day b{font-size:.66rem}.pick button{font-size:.7rem}.seg button{padding:0 10px}}
+@media(min-width:900px){
+  body{display:grid;grid-template-columns:minmax(440px,46%) 1fr}
+  .top{position:sticky;top:0;height:100vh;overflow-y:auto;padding:28px 36px 24px;display:flex;flex-direction:column}
+  .top>*{flex:none}h1{font-size:2.3rem}.say{padding-top:3vh}.say h2{font-size:clamp(5rem,9vw,8.5rem)}.say p{font-size:1.25rem}
+  .week{margin-top:auto}.u{max-width:min(68px,8.4vh)}.day b{font-size:.92rem}
+  main{width:100%;padding:32px 40px 60px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+.day{background:#ffffff0d;margin:0 2px;padding:10px 0 7px}.day .u{width:36px;margin:0}.day strong{font-size:1.35rem;line-height:1.2;margin-top:6px}.day b{margin-top:2px;font-size:.7rem}
+.day.zero{opacity:.4}.day[aria-pressed=true]{background:var(--strip);box-shadow:inset 0 0 0 2px currentColor}
+.pick{grid-template-columns:repeat(4,1fr)}.fav[aria-pressed=true]{color:#d9272e}.fav[aria-pressed=true] path{fill:currentColor}
+button.bad{background:none;border:0;text-decoration:underline;cursor:pointer}.rep{display:grid;gap:8px;margin-top:10px}.rep[hidden]{display:none}
+.rep textarea{font:inherit;width:100%;border-radius:14px;border:1px solid var(--line);background:var(--tint);color:var(--ink);padding:10px}
+#week[hidden],#drop[hidden]{display:none}#drop{display:grid;gap:4px;padding-bottom:8px}
+#drop button{display:flex;align-items:center;gap:12px;text-align:start;padding:5px 8px;border-radius:14px;animation:side .22s ease-out backwards;animation-delay:calc(var(--n)*25ms)}
+#drop button:active{background:var(--strip)}#drop .t{width:34px;flex:none}#drop .t svg{width:100%}#drop b{flex:1;font-size:1rem;font-weight:600}
+#drop .x{justify-content:center;font-size:.9rem;text-decoration:underline}
+@keyframes side{from{opacity:0;transform:translateX(-40px)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="tent" viewBox="-22 -22 44 44"><path d="M0 0L18.94 -7.85Q17.00 0.00 18.94 7.85Z" fill="var(--b)"></path><path d="M0 0L18.94 -7.85Q17.00 0.00 18.94 7.85Z" fill="#12301f" opacity="0.07"></path><path d="M0 0L18.94 7.85Q12.02 12.02 7.85 18.94Z" fill="var(--a)"></path><path d="M0 0L18.94 7.85Q12.02 12.02 7.85 18.94Z" fill="#12301f" opacity="0.15"></path><path d="M0 0L7.85 18.94Q0.00 17.00 -7.85 18.94Z" fill="var(--b)"></path><path d="M0 0L7.85 18.94Q0.00 17.00 -7.85 18.94Z" fill="#12301f" opacity="0.15"></path><path d="M0 0L-7.85 18.94Q-12.02 12.02 -18.94 7.85Z" fill="var(--a)"></path><path d="M0 0L-7.85 18.94Q-12.02 12.02 -18.94 7.85Z" fill="#12301f" opacity="0.07"></path><path d="M0 0L-18.94 7.85Q-17.00 0.00 -18.94 -7.85Z" fill="var(--b)"></path><path d="M0 0L-18.94 -7.85Q-12.02 -12.02 -7.85 -18.94Z" fill="var(--a)"></path><path d="M0 0L-7.85 -18.94Q-0.00 -17.00 7.85 -18.94Z" fill="var(--b)"></path><path d="M0 0L7.85 -18.94Q12.02 -12.02 18.94 -7.85Z" fill="var(--a)"></path><circle r="2.6" fill="var(--b)"></circle><circle r="1.3" fill="var(--a)"></circle></symbol>
+<symbol id="x-find" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m15.5 15.5 5 5"></path></symbol>
+<symbol id="x-down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"></path></symbol>
+<symbol id="x-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="x-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.3 4.3 0 018-2.3A4.3 4.3 0 0120 9c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol><symbol id="x-near" viewBox="0 0 24 24"><path d="M12 21.5s7-6.2 7-11.7a7 7 0 0 0-14 0c0 5.5 7 11.7 7 11.700Z"></path><circle cx="12" cy="9.8" r="2.5"></circle></symbol>
+<symbol id="x-veg" viewBox="0 0 24 24"><path d="M14.8 9.200c-2.3-2.3-5.4-1.6-6.8.9L3 20.500c-.2.4.1.7.5.500L13.9 16c2.5-1.4 3.2-4.5.9-6.800Z"></path><path d="M14.8 9.200c0-2.7.7-4.7 2.2-6.200M14.8 9.200c2.7 0 4.7-.7 6.2-2.200M14.8 9.200l5-5M8.6 12.300l1.9 1.900M6.6 16.400l1.3 1.3"></path></symbol>
+<symbol id="x-sheep" viewBox="0 0 24 24"><path d="M8 7.500a3 3 0 0 1 5.3-1.3 2.9 2.9 0 0 1 4.5 1.5 3 3 0 0 1 1.7 5 2.9 2.9 0 0 1-3 3.8 3.2 3.2 0 0 1-5.2.5 2.9 2.9 0 0 1-4-1.3"></path><path d="M7.7 7.800c-1.5-.6-3.2.1-4 1.500L2.5 12c-.4 1.2.3 2.3 1.5 2.5 2.3.4 4.5-.7 5-2.9.3-1.7 0-3.1-1.3-3.800ZM9.5 17v3.500M16 17v3.500M5.7 10.500v.01"></path></symbol>
+<symbol id="x-shirt" viewBox="0 0 24 24"><path d="M8.5 3.5 3 6.500l1.8 4.7 2.7-.9v10.200h9V10.300l2.7.9L21 6.500l-5.5-3a3.6 3.6 0 0 1-7 0Z"></path></symbol>
+<symbol id="x-bird" viewBox="0 0 24 24"><path d="M12 3c3.6 0 6.5 5.3 6.5 10a6.5 6.5 0 0 1-13 0C5.5 8.3 8.4 3 12 3Z"></path><path d="M8.8 13.200c0-2 .7-3.9 1.7-5.2"></path></symbol>
+<symbol id="x-road" viewBox="0 0 24 24"><path d="M21 3 3 10.500l7.5 3L13.5 21 21 3Z"></path></symbol>
+<symbol id="x-chat" viewBox="0 0 24 24"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.3 3.200l-4.8 1.300Z"></path><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"></path></symbol>
+<symbol id="x-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 0 1 12 0c0 5 2 6.5 2 6.500H4S6 15 6 10ZM10 20a2.3 2.3 0 0 0 4 0"></path></symbol>
+<symbol id="x-sky" viewBox="0 0 24 24"><path d="M8 20h8.500a4 4 0 0 0 .4-8 5.5 5.5 0 0 0-10.6 1.200A3.5 3.5 0 0 0 8 20ZM4.3 10.500a4.5 4.5 0 0 1 6.2-4.800M7.5 2v.8M2 7.500h.8M3.5 3.700l.6.6"></path></symbol>
+<symbol id="x-loud" viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 19V5L7.5 9.500H4ZM15.5 9a4.2 4.2 0 0 1 0 6M18 6.300a8 8 0 0 1 0 11.4"></path></symbol>
+</defs></svg>
+
+<header class="top">
+<div class="bar"><h1>أسواقنا</h1><button id="mode" type="button"></button><div class="seg"><button id="today" aria-pressed="true">اليوم</button><button id="all" aria-pressed="false">الأسبوع كامل</button></div></div>
+<div class="say" role="status"><h2 id="big">الاثنين</h2><p id="sub">اليوم، سوق واحد</p></div>
+<div class="week" id="week" role="group" aria-label="اختار النهار"><button class="day d1 now" data-d="1" aria-pressed="true" aria-label="الاثنين (اليوم)، سوق واحد"><span class="u" data-i="7" style="--n:0;--r:7deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><b>الاثنين</b></button><button class="day d2" data-d="2" aria-pressed="false" aria-label="الثلاثاء، 3 أسواق"><span class="u" data-i="0" style="--n:1;--r:-12deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="11" style="--n:2;--r:11deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="18" style="--n:3;--r:6deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><b>الثلاثاء</b></button><button class="day d3" data-d="3" aria-pressed="false" aria-label="الأربعاء، 4 أسواق"><span class="u" data-i="1" style="--n:4;--r:1deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="12" style="--n:5;--r:0deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="19" style="--n:6;--r:-5deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="23" style="--n:7;--r:-1deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><b>الأربعاء</b></button><button class="day d4" data-d="4" aria-pressed="false" aria-label="الخميس، 6 أسواق"><span class="u" data-i="2" style="--n:8;--r:-10deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="8" style="--n:9;--r:-4deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="13" style="--n:10;--r:-11deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="17" style="--n:11;--r:-7deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="20" style="--n:12;--r:8deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="22" style="--n:13;--r:10deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><b>الخميس</b></button><button class="day d5" data-d="5" aria-pressed="false" aria-label="الجمعة، 3 أسواق"><span class="u" data-i="3" style="--n:14;--r:3deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="9" style="--n:15;--r:9deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="14" style="--n:16;--r:2deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><b>الجمعة</b></button><button class="day d6" data-d="6" aria-pressed="false" aria-label="السبت، 3 أسواق"><span class="u" data-i="4" style="--n:17;--r:-8deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="6" style="--n:18;--r:-6deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="16" style="--n:19;--r:4deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><b>السبت</b></button><button class="day d0" data-d="0" aria-pressed="false" aria-label="الأحد، 6 أسواق"><span class="u" data-i="5" style="--n:20;--r:5deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="10" style="--n:21;--r:-2deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="15" style="--n:22;--r:-9deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="21" style="--n:23;--r:-3deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="24" style="--n:24;--r:-12deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><span class="u" data-i="25" style="--n:25;--r:1deg"><svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"></use></svg></span><b>الأحد</b></button></div>
+<div id="drop" hidden></div>
+</header>
+<main>
+<div class="find">
+<label><svg class="i" aria-hidden="true"><use href="#x-find"></use></svg><input id="q" type="search" placeholder="قلب على سوق" aria-label="قلب باسم السوق أو الإقليم" autocomplete="off"></label>
+<label class="pro"><select id="p" aria-label="الإقليم"></select><svg class="i" aria-hidden="true"><use href="#x-down"></use></svg></label>
+</div>
+<div class="pick" id="pick"><button id="near" aria-pressed="false"><span class="o"><svg class="i" aria-hidden="true"><use href="#x-near"></use></svg></span>قريب ليا</button><button data-c="خضر وفواكه" aria-pressed="false"><span class="o"><svg class="i" aria-hidden="true"><use href="#x-veg"></use></svg></span>خضر وفواكه</button><button data-c="مواشي" aria-pressed="false"><span class="o"><svg class="i" aria-hidden="true"><use href="#x-sheep"></use></svg></span>مواشي</button><button data-c="ملابس" aria-pressed="false"><span class="o"><svg class="i" aria-hidden="true"><use href="#x-shirt"></use></svg></span>ملابس</button><button data-c="طيور وبيض" aria-pressed="false"><span class="o"><svg class="i" aria-hidden="true"><use href="#x-bird"></use></svg></span>طيور وبيض</button></div>
+<p id="msg" role="status"></p>
+<div id="list"></div>
+<footer>الأوقات تقريبية. مواقع جهة الرباط من Google Maps. تأكد من النهار والساعة قبل ما تمشي.</footer>
+</main>
+<script>
+const S=[["ثلاثاء الأولاد (فيني)", "سطات", 2, "06:00 - 13:00", "XVVC+6VW, Loulad", "مواشي، أعلاف، خضر، بيض"], ["أربعاء أولاد سعيد", "سطات", 3, "06:00 - 13:00", "32.968652,-7.808584", "مواشي، منتجات فلاحية"], ["خميس سيدي محمد بن رحال", "سطات", 4, "06:00 - 13:00", "32.780085,-7.772303", "مواشي، تبضع عام"], ["جمعة كيسر", "سطات", 5, "06:00 - 13:00", "32.766865,-7.505774", "مواشي، منتجات فلاحية"], ["سبت سطات", "سطات", 6, "06:00 - 14:00", "32.986244,-7.617398", "مواشي وبهائم، تجارة عامة"], ["أحد البروج", "سطات", 0, "06:00 - 14:00", "32.511689,-7.198516", "مواشي (خاصة الصردي)، تبضع عام"], ["سبت رأس العين الشاوية", "سطات", 6, "06:00 - 13:00", "32.981039,-7.392608", "مواشي، تجارة قروية"], ["اثنين برشيد", "برشيد", 1, "06:00 - 14:00", "33.272579,-7.558222", "مواشي، خضر، تبضع عام"], ["خميس الكارة", "برشيد", 4, "06:00 - 13:00", "33.276533,-7.220458", "تجارة محلية وتبضع عام"], ["جمعة أولاد عبو", "برشيد", 5, "06:00 - 13:00", "33.118788,-7.938366", "سوق قروي، تبضع عام"], ["حد السوالم", "برشيد", 0, "06:00 - 13:00", "33.414976,-7.868853", "سوق أسبوعي قروي"], ["ثلاثاء سيدي بنور", "سيدي بنور", 2, "05:00 - 15:00", "32.642427,-8.414996", "مواشي، خضر، فواكه، ملابس، حرف تقليدية"], ["أربعاء العونات", "سيدي بنور", 3, "06:00 - 13:00", "32.747664,-8.186572", "مواشي، منتجات فلاحية"], ["خميس الزمامرة", "سيدي بنور", 4, "06:00 - 14:00", "32.621424,-8.691693", "مواشي، تبضع عام"], ["جمعة بني هلال", "سيدي بنور", 5, "06:00 - 13:00", "32.805525,-8.373787", "سوق أسبوعي قروي"], ["أحد أولاد فرج", "الجديدة", 0, "06:00 - 14:00", "32.962817,-8.211957", "مواشي، خضر، تبضع عام"], ["سبت سايس", "الجديدة", 6, "06:00 - 13:00", "32.779636,-8.642872", "مواشي وأضاحي، منتجات فلاحية"], ["خميس البئر الجديد", "الجديدة", 4, "06:00 - 13:00", "33.371111,-7.990964", "خضر، فواكه، تجارة عامة"], ["ثلاثاء أزمور", "الجديدة", 2, "06:00 - 13:00", "33.278904,-8.341655", "خضر، فواكه، تجارة عامة"], ["أربعاء بنسليمان (الزيايدة)", "بنسليمان", 3, "06:00 - 14:00", "33.583995,-7.075521", "مواشي (أغنام)، خضر، جوطية، مجزرة"], ["خميس الشراط", "بنسليمان", 4, "06:00 - 13:00", "33.795586,-7.141181", "سوق مهيكل، خضر، تبضع عام"], ["أحد أولاد زيان", "بنسليمان", 0, "06:00 - 13:00", "33.403815,-7.514682", "سوق أسبوعي قروي"], ["خميس مديونة", "مديونة", 4, "06:00 - 14:00", "33.448850,-7.499684", "مواشي، خضر، تبضع عام"], ["أربعاء أولاد جرار", "النواصر", 3, "06:00 - 13:00", "33.508284,-7.843540", "تجارة عامة، خضر، متلاشيات"], ["أحد بوسكورة", "النواصر", 0, "06:00 - 13:00", "33.479747,-7.680035", "خضر، فواكه، مواشي، طيور، ملابس"], ["أحد سيدي موسى", "المحمدية", 0, "06:00 - 14:00", "33.562907,-7.372974", "سوق شعبي ومأكولات تقليدية"], ["ثلاثاء أولاد سلامة", "القنيطرة", 2, "05:00 - 16:00", "34.314887,-6.478131", "مأكولات، ملابس"], ["جمعة أولاد سلامة", "القنيطرة", 5, "06:00 - 16:00", "34.314887,-6.478131", "مأكولات، ملابس"], ["سبت سيدي الطيبي", "القنيطرة", 6, "", "34.183070,-6.678078", "سوق أسبوعي"], ["سبت طريق P4268", "القنيطرة", 6, "05:00 - 16:00", "34.226339,-6.518642", "مواشي"], ["أحد طريق P4268", "القنيطرة", 0, "05:00 - 16:00", "34.226339,-6.518642", "سلع مستوردة"], ["اثنين طريق P4268", "القنيطرة", 1, "05:00 - 16:00", "34.226339,-6.518642", "خضر، ملابس، حبوب، مواشي، طيور"], ["خميس سيدي قاسم", "سيدي قاسم", 4, "", "34.243145,-5.703530", "خضر، فواكه، مواشي، ملابس"], ["أحد سيدي قاسم", "سيدي قاسم", 0, "08:00 - 15:30", "34.217537,-5.713311", "خضر، فواكه، ملابس، طيور"], ["أربعاء سيدي سليمان", "سيدي سليمان", 3, "", "34.269699,-5.944274", "خضر، فواكه، طيور، مواشي، ملابس، أثاث"], ["ثلاثاء الخميسات", "الخميسات", 2, "05:30 - 17:30", "33.822046,-6.090028", "سوق أسبوعي"], ["أربعاء تيفلت", "الخميسات", 3, "", "33.892634,-6.297044", "سوق أسبوعي"], ["أربعاء الرماني", "الخميسات", 3, "", "33.536726,-6.611379", "خضر، فواكه، لحوم"], ["سبت مرس الخير", "تمارة", 6, "06:00 - 18:30", "33.859743,-6.931022", "سلع مستعملة، لحوم"], ["أربعاء عين عتيق", "تمارة", 3, "", "33.870712,-6.975611", "خضر، فواكه، لحوم"], ["خميس بوقنادل", "سلا", 4, "", "34.120701,-6.735409", "سوق أسبوعي"], ["خميس السهول", "سلا", 4, "", "33.971064,-6.613514", "مواشي، حبوب، خضر"]];
+const J=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],WEEK=[1,2,3,4,5,6,0],$=i=>document.getElementById(i);
+// كتب هنا نمرتك بصيغة 2126XXXXXXXX باش توصلك التبليغات
+const NUM="";
+// زيد الأثمنة اللي تأكدتي منها، مثال: "سبت سطات":"البطاطا 5 دراهم (التاريخ)"
+const TAMAN={};
+const C={"خضر وفواكه":/خضر|فواكه/,"مواشي":/مواشي/,"ملابس":/ملابس/,"طيور وبيض":/طيور|بيض/};
+const REC=["سبت مرس الخير","ثلاثاء الخميسات","سبت سيدي الطيبي","ثلاثاء سيدي بنور"];
+C["أسواق معروفة"]={rec:true};
+C["المفضلة"]={fav:true};
+let FAV=[];try{FAV=JSON.parse(localStorage.getItem("fav"))||[]}catch(e){}
+const ICON={"المفضلة":"heart","أسواق معروفة":"star","خضر وفواكه":"veg","مواشي":"sheep","ملابس":"shirt","طيور وبيض":"bird"};
+// day: النهار المختار، null = الأسبوع كامل
+let me=null,cat="",today=new Date().getDay(),day=today;
+function km(c){const m=c.match(/^(-?[\d.]+),(-?[\d.]+)$/);if(!m)return 1e9;const R=Math.PI/180,a=m[1]*R,b=me[0]*R;
+const h=Math.sin((b-a)/2)**2+Math.cos(a)*Math.cos(b)*Math.sin((me[1]-m[2])*R/2)**2;return 12742*Math.asin(Math.sqrt(h))}
+const ic=n=>`<svg class="i" aria-hidden="true"><use href="#x-${n}"/></svg>`,tent=`<svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#tent" x="-22" y="-22" width="44" height="44"/></svg>`;
+const plain=t=>t.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+const count=n=>n===0?"حتى سوق":n===1?"سوق واحد":n===2?"جوج أسواق":n<11?n+" أسواق":n+" سوق";
+
+// الشمسية من الفوق: 8 د الطراف، لون وبيض
+(()=>{const at=(k,r)=>{const a=(k*45-22.5)*Math.PI/180;return(r*Math.cos(a)).toFixed(2)+" "+(r*Math.sin(a)).toFixed(2)};
+let h="";for(let k=0;k<8;k++){const w=`M0 0L${at(k,20.5)}Q${at(k+.5,17)} ${at(k+1,20.5)}Z`;
+h+=`<path d="${w}" fill="var(--${k%2?"a":"b"})"/>`+(k<4?`<path d="${w}" fill="#12301f" opacity="${[.07,.15,.15,.07][k]}"/>`:"")}
+$("tent").innerHTML=h+`<circle r="2.6" fill="var(--b)"/><circle r="1.3" fill="var(--a)"/>`})();
+
+$("p").add(new Option("كل الأقاليم",""));[...new Set(S.map(s=>s[1]))].forEach(p=>$("p").add(new Option(p)));
+$("pick").innerHTML=`<button id="near"><span class="o">${ic("near")}</span>قريب ليا</button>`+Object.keys(C).map(c=>`<button data-c="${c}"><span class="o">${ic(ICON[c])}</span>${c}</button>`).join("");
+$("week").innerHTML=WEEK.map((d,k)=>`<button class="day d${d}" data-d="${d}"><span class="u" style="--n:${k};--r:${k*37%24-12}deg">${tent}</span><strong></strong><b>${J[d]}</b></button>`).join("");
+
+// واش السوق خدام دابا
+function state(s){if(s[2]!==today||!s[3])return"";const d=new Date(),t=d.getHours()*60+d.getMinutes(),[a,b]=s[3].split(" - ").map(x=>{const[h,m]=x.split(":");return h*60+ +m});
+return t<a?`<span class="st">مازال ما بدا</span>`:t<b?`<span class="st open">خدام دابا</span>`:`<span class="st">سالا</span>`}
+// الظل كيتبع الشمس، وبالليل الساحة كتظلام
+let theme="";try{theme=localStorage.getItem("theme")||""}catch(e){}
+$("mode").onclick=()=>{theme=document.documentElement.classList.contains("night")?"light":"dark";try{localStorage.setItem("theme",theme)}catch(e){}sun()};
+function sun(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,r=document.documentElement,t=(h-12.5)/6.5,night=theme?theme==="dark":h<6||h>=19;
+$("mode").textContent=night?"☀️":"🌙";$("mode").setAttribute("aria-label",night?"رجع للضو":"مود الليل");
+r.classList.toggle("night",night);r.style.setProperty("--sx",(night?0:t*8).toFixed(1)+"px");r.style.setProperty("--sy",(night?3:3+Math.abs(t)*3).toFixed(1)+"px");
+document.querySelector("[name=theme-color]").content=night?"#12382a":"#86d06a"}
+
+function card(s,k,withDay,open){const i=S.indexOf(s),u="https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(s[4]);
+const w="https://wa.me/?text="+encodeURIComponent("سوق "+s[0]+" نهار "+J[s[2]]+" "+u);
+const far=me&&km(s[4])<1e9?"، "+Math.round(km(s[4]))+" كلم":"";
+return `<details class="d${s[2]}" style="--k:${Math.min(k,9)}"${open?" open":""}><summary>${tent}<span><b>${s[0]}</b><small>${s[1]}${withDay?"، "+J[s[2]]:""}، <bdi dir="${s[3]?"ltr":"rtl"}">${s[3]||"الوقت ما مأكدش"}</bdi>${far}</small></span><span data-s="${i}">${state(s)}</span></summary>
+<div class="in"><img src="photos/${i+1}.jpg" alt="" loading="lazy" onerror="this.remove()">
+<ul>${s[5].split("، ").map(g=>`<li>${g}</li>`).join("")}</ul>${TAMAN[s[0]]?`<p class="price">الأثمنة: ${TAMAN[s[0]]}</p>`:""}
+<a class="go" href="${u}" rel="noopener">${ic("road")}وريني الطريق</a>
+<div class="more"><a href="${w}" rel="noopener">${ic("chat")}واتساب</a><button onclick="meteo(${i})">${ic("sky")}الطقس</button><button class="fav" aria-pressed="${FAV.includes(s[0])}" onclick="love(${i},this)">${ic("heart")}مفضلة</button></div>
+<p class="note" id="m${i}" role="status"></p>
+<button class="bad" onclick="box(${i})">بلغ على غلط</button><div class="rep" id="r${i}" hidden><textarea rows="3" aria-label="شنو الغلط؟" placeholder="كتب شنو الغلط: النهار، الوقت، البلاصة..."></textarea><button class="go" onclick="report(${i})">${ic("chat")}صيفط فواتساب</button></div></div></details>`}
+
+function love(i,b){const n=S[i][0];FAV=FAV.includes(n)?FAV.filter(x=>x!==n):[...FAV,n];try{localStorage.setItem("fav",JSON.stringify(FAV))}catch(e){}
+b.setAttribute("aria-pressed",FAV.includes(n));if(cat==="المفضلة")show()}
+function box(i){const d=$("r"+i);d.hidden=!d.hidden;if(!d.hidden)d.querySelector("textarea").focus()}
+function report(i){const s=S[i],t=$("r"+i).querySelector("textarea");if(!t.value.trim()){t.placeholder="كتب الغلط هنا أولا";t.focus();return}
+location.href="https://wa.me/"+NUM+"?text="+encodeURIComponent("كاين غلط فسوق "+s[0]+" ("+s[1]+"، "+J[s[2]]+"): "+t.value.trim())}
+function show(){const q=plain($("q").value.trim()),p=$("p").value,filtered=!!(q||p||cat);
+const M=S.filter(s=>plain(s[0]+" "+s[1]).includes(q)&&(!p||s[1]===p)&&(!cat||(C[cat].fav?FAV.includes(s[0]):C[cat].rec?REC.includes(s[0]):C[cat].test(s[5]))));
+const L=day===null?[...M]:M.filter(s=>s[2]===day),near=(a,b)=>km(a[4])-km(b[4]);if(me)L.sort(near);
+document.querySelectorAll(".day").forEach(b=>{const d=+b.dataset.d;b.setAttribute("aria-pressed",d===day);b.classList.toggle("now",d===today);
+const k=M.filter(s=>s[2]===d).length;b.querySelector("strong").textContent=k;b.classList.toggle("zero",!k);
+b.setAttribute("aria-label",J[d]+(d===today?" (اليوم)":"")+"، "+count(M.filter(s=>s[2]===d).length))});
+$("today").setAttribute("aria-pressed",day===today);$("all").setAttribute("aria-pressed",day===null);
+$("near").setAttribute("aria-pressed",!!me);document.querySelectorAll("[data-c]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cat));
+$("big").textContent=day!==null?J[day]:cat||(me?"قريب ليك":"الأسبوع");
+$("sub").textContent=(day===today?"اليوم، ":day===(today+1)%7?"غدا، ":"")+count(L.length)+(day===null&&filtered&&L.length?" فالأسبوع":"");
+let html;
+if(!L.length)html=`<div class="none d2">${tent}<p>ما كاين حتى سوق بهاد الاختيار.</p><button onclick="wipe()">مسح الاختيار</button></div>`;
+else if(day===null&&!me)html=WEEK.map(d=>{const g=L.filter(s=>s[2]===d);return g.length?`<h3>${J[d]}</h3>`+g.map((s,k)=>card(s,k)).join(""):""}).join("");
+else html=L.map((s,k)=>card(s,k,day===null,L.length===1&&day!==null)).join("");
+if(day===today){const g=M.filter(s=>s[2]===(today+1)%7);if(me)g.sort(near);if(g.length)html+="<h3>أسواق غدا</h3>"+g.map((s,k)=>card(s,k+L.length)).join("")}
+$("list").innerHTML=html}
+
+function wipe(){$("q").value=$("p").value=cat="";show()}
+$("today").onclick=()=>{day=today;show()};$("all").onclick=()=>{day=null;show()};
+// ضغطة ثانية على نفس النهار كترجع للأسبوع كامل
+document.querySelectorAll(".day").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;day=day===d?null:d;show()});
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>{cat=cat===b.dataset.c?"":b.dataset.c;if(cat)day=null;show()});
+$("q").oninput=$("p").oninput=e=>{if(e.target.value)day=null;show()};
+function next(day){const d=new Date();d.setDate(d.getDate()+(day-d.getDay()+7)%7);return d}
+const two=n=>String(n).padStart(2,"0"),ymd=d=>d.getFullYear()+"-"+two(d.getMonth()+1)+"-"+two(d.getDate());
+async function meteo(i){const s=S[i],o=$("m"+i),c=s[4].split(",");if(!/^-?[\d.]+$/.test(c[0])){o.textContent="ما عندناش الإحداثيات ديال هاد السوق.";return}
+o.textContent="كنقلبو...";try{const day=ymd(next(s[2]));
+const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${c[0]}&longitude=${c[1]}&daily=temperature_2m_max,precipitation_probability_max&timezone=auto&start_date=${day}&end_date=${day}`);
+const j=(await r.json()).daily;o.textContent=`نهار السوق: ${Math.round(j.temperature_2m_max[0])} درجة، احتمال الشتا ${j.precipitation_probability_max[0]}% (Open-Meteo)`}
+catch(e){o.textContent="ما قدرناش نجيبو الطقس. تأكد من الأنترنيت."}}
+$("near").onclick=()=>{if(me){me=null;$("msg").textContent="";show();return}
+$("msg").textContent="كنقلبو على بلاصتك...";
+if(!navigator.geolocation){$("msg").textContent="هاد المتصفح ما كيعطيش البلاصة.";return}
+const ask=precise=>navigator.geolocation.getCurrentPosition(x=>{me=[x.coords.latitude,x.coords.longitude];day=null;$("msg").textContent="مرتبين من الأقرب (المسافة فخط مستقيم).";show()},
+e=>{if(precise&&e.code!==1){ask(false);return}
+$("msg").textContent=e.code===1?"الإذن مرفوض. من إعدادات الموقع اختار السماح، وعاود.":e.code===2?"ما لقيناش البلاصة. شعل GPS وعاود.":"طولنا بزاف. خرج لبلاصة مكشوفة وعاود."},
+{enableHighAccuracy:precise,timeout:15000,maximumAge:60000});
+ask(true)};
+// كل دقيقة: الظل وحالة الأسواق، وإلا تبدل النهار كنعاودو الصفحة
+function tick(){sun();const d=new Date().getDay();if(d!==today){if(day===today)day=d;today=d;show()}
+else document.querySelectorAll("[data-s]").forEach(e=>e.innerHTML=state(S[e.dataset.s]))}
+setInterval(tick,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)tick()});
+document.querySelector('[data-c="المفضلة"]').addEventListener("click",()=>{if(cat==="المفضلة"){day=null;show()}});
+const back=()=>{$("drop").hidden=true;$("week").hidden=false};
+function drop(){const rows=[...document.querySelectorAll("#list [data-s]")].map(x=>+x.dataset.s).filter(i=>S[i][2]===day);
+$("drop").innerHTML=rows.map((i,n)=>`<button class="d${S[i][2]}" data-go="${i}" style="--n:${n}"><span class="t">${tent}</span><b>${S[i][0]}</b></button>`).join("")+'<button class="x" style="--n:0">رجع للأيام</button>';
+$("week").hidden=true;$("drop").hidden=false}
+$("week").addEventListener("click",e=>{const b=e.target.closest(".day");if(!b)return;e.stopPropagation();day=+b.dataset.d;show();drop()},true);
+$("drop").onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.classList.contains("x"))return back();
+const d=document.querySelector(`#list [data-s="${b.dataset.go}"]`).closest("details");d.open=true;d.scrollIntoView({behavior:"smooth",block:"start"})};
+$("today").addEventListener("click",back);$("all").addEventListener("click",back);
+sun();show();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script>
+</body></html>
